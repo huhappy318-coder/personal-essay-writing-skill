@@ -1,41 +1,27 @@
-# REMIND
+# Writing Voice Factory maintenance notes
 
-Short checklist for maintaining and using this repository.
+## Product contract
 
-## Before Uploading To GitHub
+This repository contains an installable skill that distills a user's real Chinese writing into reusable behavioral rules. It does not contain or need users' source articles, credentials, generated user skills, or claims of perfect stylistic replication.
 
-- Confirm `炼化个人写作风格skill.md` is still the untouched original.
-- Confirm `writing-voice-factory/references/original-skill.md` exists as the archived copy.
-- Confirm `writing-voice-factory/SKILL.md` starts with valid YAML frontmatter.
-- Confirm the skill folder name matches the frontmatter name: `writing-voice-factory`.
-- Remove any private writing samples before making the repository public.
+## Source of truth
 
-## When Using The Skill
+- Portable package: `writing-voice-factory/SKILL.md`
+- Optional UI metadata: `writing-voice-factory/agents/openai.yaml`
+- Original long-form source: `炼化个人写作风格skill.md`
+- Provenance note: `writing-voice-factory/references/original-skill.md`
+- Structure test: `tests/package.test.mjs`
 
-- Start by asking for the user's real articles if no samples are provided.
-- Require enough material before generating a voice skill: ideally 3+ pieces or 5000+ Chinese characters.
-- Extract behavioral rules, not adjectives.
-- Quote only real sentences from the user's samples.
-- If the user's style is inconsistent, say that directly and generate a partial but honest skill.
+## Verify
 
-## Generated Skill Rules
-
-- Claude gets priority: output a normal `SKILL.md` directory first.
-- Codex compatibility comes through `agents/openai.yaml`.
-- Other AI tools can use the same `SKILL.md` as a project instruction.
-- Keep generated skill names lowercase with hyphens only.
-- Keep generated frontmatter simple: `name` and `description`.
-
-## Smoke Test Prompts
-
-```text
-我想做一个属于自己的写作 skill。
+```bash
+node --test tests/package.test.mjs
 ```
 
-```text
-帮我蒸馏我的文风，我会分几次贴文章。
-```
+Before release, confirm the package directory, metadata, and provenance note exist; then read the README to ensure its install path and claims still match the committed layout.
 
-```text
-根据这些文章生成一个 Claude 优先、Codex 也能用的写作风格 skill。
-```
+## Privacy rules
+
+- Never commit user articles, personal quotations, private names, or generated voice skills.
+- Use only real quotations supplied by the user in a generated skill; do not invent examples to fill missing evidence.
+- Keep generated skill names lowercase and hyphenated.

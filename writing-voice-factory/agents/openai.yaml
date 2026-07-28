@@ -1,0 +1,4 @@
+interface:
+  display_name: Writing Voice Factory
+  short_description: Build a reusable Chinese writing voice skill from user-provided articles.
+  default_prompt: Help me collect my Chinese articles and distill their real writing patterns into an installable writing voice skill.
